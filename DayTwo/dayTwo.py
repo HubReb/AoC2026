@@ -1,4 +1,6 @@
 from turtle import ontimer
+from typing import Any
+
 waypoint_pattern = "roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv"
 
 
@@ -37,6 +39,40 @@ def determine_maximum_travel_distance(pattern: str, program: str) -> int:
     program_pool = {}
     distance = 0
     current_color = pattern[0]
+    distances = create_distances(current_color, pattern, program)
+    current_color = pattern[0]
+    pattern = pattern[1:]
+    create_letter_pool(program, program_pool)
+    while sum(program_pool.values()) > 0:
+        if program_pool.get(current_color, 0) > 0:
+            distance += 6
+            program_pool[current_color] -= 1
+            continue
+        if pattern == "":
+            return distance
+        possible_distances = [(c, distance) for l, c, distance in distances if l == current_color]
+        prev_color = current_color
+        next_element = max(possible_distances, key=lambda x: x[1])
+        current_color = next_element[0]
+        next_distance = next_element[1]
+        distances = [(l, c, distance) for l, c, distance in distances if c != current_color and l != prev_color]
+        distance += next_distance
+        program_pool[current_color] -= 1
+
+    return distance
+
+
+def create_letter_pool(program: str, program_pool: dict[Any, Any]):
+    """ Create the letter pool """
+    for letter in program:
+        if not program_pool.get(letter):
+            program_pool[letter] = 1
+            continue
+        program_pool[letter] += 1
+
+
+def create_distances(current_color: str, pattern: str, program: str) -> list[Any]:
+    """ Create the distances array """
     distances = []
     for l in pattern:
         for r in pattern:
@@ -47,30 +83,7 @@ def determine_maximum_travel_distance(pattern: str, program: str) -> int:
             else:
                 part = pattern.index(r) - pattern.index(l)
             distances.append((l, r, part))
-    current_color = pattern[0]
-    pattern = pattern[1:]
-    for letter in program:
-        if not program_pool.get(letter):
-            program_pool[letter] = 1
-            continue
-        program_pool[letter] += 1
-    while sum(program_pool.values()) > 0:
-        if program_pool.get(current_color, 0) > 0:
-            distance += 6
-            program_pool[current_color] -= 1
-            continue
-        if pattern == "":
-            return distance
-        possible_distances = [(c, distance) for l, c, distance in distances if l == current_color]
-        prev_color = current_color
-        next = max(possible_distances, key=lambda x: x[1])
-        current_color = next[0]
-        next_distance = next[1]
-        distances = [(l, c, distance) for l, c, distance in distances if c != current_color and l != prev_color]
-        distance += next_distance
-        program_pool[current_color] -= 1
-
-    return distance
+    return distances
 
 
 assert(determine_travel_distance(waypoint_pattern, "obbvb") == 16)
