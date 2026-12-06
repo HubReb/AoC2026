@@ -1,0 +1,38 @@
+""" Solution for day one """
+def get_three_most_often_seen_ids(id_list: list[int]) -> list[int]:
+    """
+    Get a list of the three ids most often present in the list.
+
+    :param id_list: list of integers
+    :type id_list: int
+    """
+    id_appearances: dict[int, int] = dict()
+    for item in id_list:
+        if id_appearances.get(item) is None:
+            id_appearances[item] = 1
+            continue
+        id_appearances[item] += 1
+    return [id_used for id_used, _ in sorted(
+        [(id_number, number_of_appearances) for id_number, number_of_appearances in id_appearances.items()],
+        key=lambda x: x[1], reverse= True
+    )][:3]
+
+
+def get_product_of_list(id_list: list[int]) -> int:
+    """ Get product of numbers in list"""
+    product = 1
+    for item in id_list:
+        product *= item
+    return product
+
+assert get_three_most_often_seen_ids([57,57,55,57,76,78,57,45,43,78,43,76,43,78,57,45,57,76,43,43,76]) == [57, 43, 76]
+assert(get_product_of_list([57, 43, 76]) == 186276)
+
+
+def get_puzzle_input(filename: str) -> list[int]:
+    """ Read text file and convert to puzzle input."""
+    with open(filename, "r") as file:
+        text = file.read()
+    return [int(line) for line in text.split("\n") if line]
+
+print(get_product_of_list(get_three_most_often_seen_ids(get_puzzle_input("input.txt"))))
