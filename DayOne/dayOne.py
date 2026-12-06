@@ -6,7 +6,7 @@ def get_three_most_often_or_least_often_seen_ids(id_list: list[int], least: bool
     :param id_list: list of integers
     :type id_list: int
     """
-    id_appearances: dict[int, int] = dict()
+    id_appearances: dict[int, int] = {}
     for item in id_list:
         if id_appearances.get(item) is None:
             id_appearances[item] = 1
