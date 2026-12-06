@@ -8,9 +8,9 @@ def determine_travel_distance(pattern: str, program: str) -> int:
     if program == "" or program is None or not pattern or pattern == "":
         return 0
     program_pointer = 0
-    pattern_pointer = 0
+    pattern_pointer = 1
     distance = 0
-    counter = 0
+    counter = 1
     while program_pointer < len(program):
         if pattern_pointer == len(pattern):
             pattern_pointer = 0
@@ -28,32 +28,29 @@ def determine_travel_distance(pattern: str, program: str) -> int:
 def get_puzzle_input(filename: str) -> str:
     """ Read text file and convert to puzzle input."""
     with open(filename, "r") as file:
-        text = file.read()
+        text = file.read().strip()
     return text
 
 def determine_maximum_travel_distance(pattern: str, program: str) -> int:
     """ Determine the maximum travel distance """
-    if program == "" or program is None or not pattern or pattern == "":
+    if program is None or program == "" or not pattern or pattern == "":
         return 0
     program_pool = {}
     distance = 0
     current_color = pattern[0]
     distances = create_distances(current_color, pattern, program)
-    pattern = pattern[1:]
     create_letter_pool(program, program_pool)
     while sum(program_pool.values()) > 0:
         if program_pool.get(current_color, 0) > 0:
             distance += 6
             program_pool[current_color] -= 1
             continue
-        if pattern == "":
-            return distance
-        possible_distances = [(c, distance) for l, c, distance in distances if l == current_color]
+        possible_distances = [(c, next_distance) for l, c, next_distance in distances if l == current_color]
         prev_color = current_color
         next_element = max(possible_distances, key=lambda x: x[1])
         current_color = next_element[0]
         next_distance = next_element[1]
-        distances = [(l, c, distance) for l, c, distance in distances if c != current_color and l != prev_color]
+        distances = [(l, c, next_distance) for l, c, next_distance in distances if c != current_color and l != prev_color]
         distance += next_distance
         program_pool[current_color] -= 1
 
@@ -72,6 +69,8 @@ def create_letter_pool(program: str, program_pool: dict[Any, Any]):
 def create_distances(current_color: str, pattern: str, program: str) -> list[Any]:
     """ Create the distances array """
     distances = []
+    if len(program) == 1:
+        return [program, program, len(pattern)]
     for l in pattern:
         for r in pattern:
             if l == r or r == current_color or l not in program or r not in program:
