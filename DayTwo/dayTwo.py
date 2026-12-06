@@ -39,7 +39,6 @@ def determine_maximum_travel_distance(pattern: str, program: str) -> int:
     distance = 0
     current_color = pattern[0]
     distances = create_distances(current_color, pattern, program)
-    current_color = pattern[0]
     pattern = pattern[1:]
     create_letter_pool(program, program_pool)
     while sum(program_pool.values()) > 0:
