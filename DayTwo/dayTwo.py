@@ -53,7 +53,6 @@ def determine_maximum_travel_distance(pattern: str, program: str) -> int:
         distances = [(l, c, next_distance) for l, c, next_distance in distances if c != current_color and l != prev_color]
         distance += next_distance
         program_pool[current_color] -= 1
-
     return distance
 
 
@@ -69,11 +68,11 @@ def create_letter_pool(program: str, program_pool: dict[Any, Any]):
 def create_distances(current_color: str, pattern: str, program: str) -> list[Any]:
     """ Create the distances array """
     distances = []
-    if len(program) == 1:
-        return [program, program, len(pattern)]
     for l in pattern:
         for r in pattern:
-            if l == r or r == current_color or l not in program or r not in program:
+            if (
+                    is_invalid_combination(current_color, l, program, r)
+            ):
                 continue
             if pattern.index(r) - pattern.index(l) < 0:
                 part = len(pattern) - pattern.index(l) + pattern.index(r)
@@ -81,6 +80,14 @@ def create_distances(current_color: str, pattern: str, program: str) -> list[Any
                 part = pattern.index(r) - pattern.index(l)
             distances.append((l, r, part))
     return distances
+
+
+def is_invalid_combination(current_color: str, l: str, program: str, r: str) -> bool:
+    """ Check if the combination is valid """
+    return (l == r
+            or r == current_color
+            or (l not in program and l != current_color)
+            or r not in program)
 
 
 assert(determine_travel_distance(waypoint_pattern, "obbvb") == 16)
