@@ -1,3 +1,4 @@
+from turtle import ontimer
 waypoint_pattern = "roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv"
 
 
@@ -29,8 +30,55 @@ def get_puzzle_input(filename: str) -> str:
         text = file.read()
     return text
 
+def determine_maximum_travel_distance(pattern: str, program: str) -> int:
+    """ Determine the maximum travel distance """
+    if program == "" or program is None or not pattern or pattern == "":
+        return 0
+    program_pool = {}
+    distance = 0
+    current_color = pattern[0]
+    distances = []
+    for l in pattern:
+        for r in pattern:
+            if l == r or r == current_color or l not in program or r not in program:
+                continue
+            if pattern.index(r) - pattern.index(l) < 0:
+                part = len(pattern) - pattern.index(l) + pattern.index(r)
+            else:
+                part = pattern.index(r) - pattern.index(l)
+            distances.append((l, r, part))
+    current_color = pattern[0]
+    pattern = pattern[1:]
+    for letter in program:
+        if not program_pool.get(letter):
+            program_pool[letter] = 1
+            continue
+        program_pool[letter] += 1
+    while sum(program_pool.values()) > 0:
+        if program_pool.get(current_color, 0) > 0:
+            distance += 6
+            program_pool[current_color] -= 1
+            continue
+        if pattern == "":
+            return distance
+        possible_distances = [(c, distance) for l, c, distance in distances if l == current_color]
+        prev_color = current_color
+        next = max(possible_distances, key=lambda x: x[1])
+        current_color = next[0]
+        next_distance = next[1]
+        distances = [(l, c, distance) for l, c, distance in distances if c != current_color and l != prev_color]
+        distance += next_distance
+        program_pool[current_color] -= 1
+
+    return distance
+
 
 assert(determine_travel_distance(waypoint_pattern, "obbvb") == 16)
 assert(determine_travel_distance(waypoint_pattern, "vbgyor") == 30)
 assert(determine_travel_distance(waypoint_pattern, "vvvvvv") == 35)
 print(determine_travel_distance(waypoint_pattern, get_puzzle_input("input.txt")))
+print(determine_maximum_travel_distance("roygbv", "vrvbvg"))
+print(determine_maximum_travel_distance("roygbv", "groovyyoyo"))
+assert(determine_maximum_travel_distance("roygbv", "vrvbvg") == 33)
+assert(determine_maximum_travel_distance("roygbv", "groovyyoyo") == 55)
+assert(determine_maximum_travel_distance("roygbv", "roygbvroygbvroygbv") == 103)
