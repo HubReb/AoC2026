@@ -1,4 +1,3 @@
-from turtle import ontimer
 from typing import Any
 
 waypoint_pattern = "roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv"
@@ -95,3 +94,4 @@ print(determine_maximum_travel_distance("roygbv", "groovyyoyo"))
 assert(determine_maximum_travel_distance("roygbv", "vrvbvg") == 33)
 assert(determine_maximum_travel_distance("roygbv", "groovyyoyo") == 55)
 assert(determine_maximum_travel_distance("roygbv", "roygbvroygbvroygbv") == 103)
+print(determine_maximum_travel_distance("roygbv", get_puzzle_input("input.txt")))
