@@ -60,17 +60,10 @@ def get_lines_from_data(data: str):
     return [d.strip() for d in data.split("\n") if d.strip()]
 
 
-def test_read_input_from_file():
-    mock_data = mock_open(read_data=DATA)
-    file = pathlib.Path("DayThree/example_input.txt")
-    with patch("builtins.open", mock_data):
-        lines = read_input_from_file(file)
-    assert lines[0] == "#...#"
-    assert lines[1] == "....."
-    assert lines[2] == "....."
-    assert lines[3] == "....."
-    assert lines[4] == "#...#"
-
+def test_read_input_from_file(tmp_path):
+    file = tmp_path / "input.txt"
+    file.write_text(DATA)
+    assert read_input_from_file(file) == ["#...#", ".....", ".....", ".....", "#...#"]
 
 @pytest.mark.parametrize("data, expected", [[DATA, [1, 0, 0, 0, 0]], [DATA2, [1,0,0,0,0]], [DATA3, [1, 1, 0, 0]]])
 def test_collect_squares(data: str, expected: list[int]):
