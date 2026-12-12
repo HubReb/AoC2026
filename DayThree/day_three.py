@@ -40,3 +40,6 @@ def collect_squares(row: str, row_counter: int, square_array: list[str]) -> int:
             if square_array[row_counter + traversal_step][step + traversal_step] != '#': continue
             square_counter += 1
     return square_counter
+
+file = Path("input.txt")
+print(count_squares_in_grid(read_input_from_file(file)))
