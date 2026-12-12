@@ -35,8 +35,8 @@ def collect_squares(row: str, row_counter: int, square_array: list[str]) -> int:
     square_counter = 0
     for step in range(len(row)):
         if row[step] != '#': continue
-        for traversal_step in range(step+1, len(row)):
-            if row_counter + traversal_step >= len(row) or step + traversal_step >= len(row): break
+        for traversal_step in range(1, len(row) - step):
+            if row_counter + traversal_step >= len(row): break
             if row[step+traversal_step] != '#': continue
             if square_array[row_counter + traversal_step][step] != '#': continue
             if square_array[row_counter + traversal_step][step + traversal_step] != '#': continue
