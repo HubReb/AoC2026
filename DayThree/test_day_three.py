@@ -5,7 +5,12 @@ from unittest.mock import mock_open, patch
 
 import pytest
 
-from .day_three import collect_squares, read_input_from_file, count_squares_in_grid
+from .day_three import (
+    collect_rotated_squares,
+    collect_squares,
+    count_squares_in_grid,
+    read_input_from_file,
+)
 
 DATA = """#...#
 .....
@@ -38,6 +43,17 @@ DATA5 = """.##..
 #.##.
 ..##."""
 
+DATA6 = """#...#
+.....
+.....
+.....
+#...#"""
+
+DATA7 = """.#...
+....#
+.....
+#....
+...#."""
 
 def get_lines_from_data(data: str):
     """Get test data"""
@@ -70,3 +86,10 @@ def test_collect_squares(data: str, expected: list[int]):
 def test_find_squares(data: str, expected: int):
     lines: list[str] = get_lines_from_data(data)
     assert count_squares_in_grid(lines) == expected
+
+
+
+@pytest.mark.parametrize("data, expected", [[DATA6, 1], [DATA7, 1]])
+def test_find_rotated_squares(data: str, expected: int):
+    lines: list[str] = get_lines_from_data(data)
+    assert collect_rotated_squares(lines[0], 0, lines)  == expected
