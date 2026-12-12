@@ -25,23 +25,9 @@ DATA3 = """#..#
 #..#
 """
 
-
-@pytest.fixture
-def get_data():
+def get_lines_from_data(data: str):
     """Get test data"""
-    return [d.strip() for d in DATA.split("\n") if d.strip()]
-
-
-@pytest.fixture
-def get_data_second():
-    """Get test data"""
-    return [d.strip() for d in DATA2.split("\n") if d.strip()]
-
-
-@pytest.fixture
-def get_data_for_third_example():
-    """Get test data"""
-    return [d.strip() for d in DATA3.split("\n") if d.strip()]
+    return [d.strip() for d in data.split("\n") if d.strip()]
 
 
 def test_read_input_from_file():
@@ -56,39 +42,15 @@ def test_read_input_from_file():
     assert lines[4] == "#...#"
 
 
-def test_collect_squares(get_data):
-    assert collect_squares(get_data[0], 0, get_data) == 1
-    assert collect_squares(get_data[1], 1, get_data) == 0
-    assert collect_squares(get_data[2], 2, get_data) == 0
-    assert collect_squares(get_data[3], 3, get_data) == 0
-    assert collect_squares(get_data[4], 4, get_data) == 0
-
-
-def test_collect_squares_second(get_data_second):
-    assert collect_squares(get_data_second[0], 0, get_data_second) == 1
-    assert collect_squares(get_data_second[1], 1, get_data_second) == 0
-    assert collect_squares(get_data_second[2], 2, get_data_second) == 0
-    assert collect_squares(get_data_second[3], 3, get_data_second) == 0
-    assert collect_squares(get_data_second[4], 4, get_data_second) == 0
-
-
-def test_collect_squares_third(get_data_for_third_example):
-    assert (
-        collect_squares(get_data_for_third_example[0], 0, get_data_for_third_example)
-        == 1
-    )
-    assert (
-        collect_squares(get_data_for_third_example[1], 1, get_data_for_third_example)
-        == 1
-    )
-    assert (
-        collect_squares(get_data_for_third_example[2], 2, get_data_for_third_example)
-        == 0
-    )
-    assert (
-        collect_squares(get_data_for_third_example[3], 3, get_data_for_third_example)
-        == 0
-    )
+@pytest.mark.parametrize("data, expected", [[DATA, [1, 0, 0, 0, 0]], [DATA2, [1,0,0,0,0]], [DATA3, [1, 1, 0, 0]]])
+def test_collect_squares(data, expected):
+    lines = get_lines_from_data(data)
+    assert collect_squares(lines[0], 0, lines) == expected[0]
+    assert collect_squares(lines[1], 1, lines) == expected[1]
+    assert collect_squares(lines[2], 2, lines) == expected[2]
+    assert collect_squares(lines[3], 3, lines) == expected[3]
+    if len(lines) > 4:
+        assert collect_squares(lines[4], 4, lines) == expected[4]
 
 
 def test_find_squares():
