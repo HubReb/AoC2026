@@ -68,7 +68,7 @@ def collect_rotated_squares(row: str, row_counter: int, square_array: list[str])
                 square_counter += 1
     return square_counter
 
-file = Path("input.txt")
+#file = Path("input.txt")
 #print(count_squares_in_grid(read_input_from_file(file)))
 def count_rotated_squares_in_grid(square_array: list[str]) -> int:
     """ Count all squares """
@@ -77,4 +77,4 @@ def count_rotated_squares_in_grid(square_array: list[str]) -> int:
     for row_counter, row in enumerate(square_array):
         square_counter += collect_rotated_squares(row, row_counter, square_array)
     return square_counter
-print(count_rotated_squares_in_grid(read_input_from_file(file)))
+#print(count_rotated_squares_in_grid(read_input_from_file(file)))

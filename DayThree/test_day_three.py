@@ -93,3 +93,11 @@ def test_find_squares(data: str, expected: int):
 def test_find_rotated_squares(data: str, expected: int):
     lines: list[str] = get_lines_from_data(data)
     assert collect_rotated_squares(lines[0], 0, lines)  == expected
+
+
+@pytest.mark.parametrize("grid, expected", [
+    ([".#.", "#.#", ".#."], 1),
+    ([".#.", "#.#", "..."], 0),
+])
+def test_collect_rotated_squares(grid, expected):
+    assert sum(collect_rotated_squares(row, i, grid) for i, row in enumerate(grid)) == expected
