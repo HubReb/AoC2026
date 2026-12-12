@@ -1,6 +1,4 @@
 """ Solution for day three """
-import contextvars
-
 from pathlib import Path
 
 
@@ -11,8 +9,8 @@ def read_input_from_file(file: Path) -> list[str]:
         return [text.strip() for text in file.read_text().split('\n') if text]
 
 
-def find_squares(square_array: list[str]) -> int:
-    """ Find all squares """
+def count_squares_in_grid(square_array: list[str]) -> int:
+    """ Count all squares """
     if not square_array: return 0
     square_counter = 0
     for row_counter, row in enumerate(square_array):

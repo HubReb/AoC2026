@@ -5,7 +5,7 @@ from unittest.mock import mock_open, patch
 
 import pytest
 
-from .day_three import collect_squares, read_input_from_file
+from .day_three import collect_squares, read_input_from_file, count_squares_in_grid
 
 DATA = """#...#
 .....
@@ -25,6 +25,20 @@ DATA3 = """#..#
 #..#
 """
 
+
+DATA4 ="""#.#.#
+.....
+#.#.#
+.....
+#.#.#"""
+
+DATA5 = """.##..
+.##.#
+.....
+#.##.
+..##."""
+
+
 def get_lines_from_data(data: str):
     """Get test data"""
     return [d.strip() for d in data.split("\n") if d.strip()]
@@ -43,8 +57,8 @@ def test_read_input_from_file():
 
 
 @pytest.mark.parametrize("data, expected", [[DATA, [1, 0, 0, 0, 0]], [DATA2, [1,0,0,0,0]], [DATA3, [1, 1, 0, 0]]])
-def test_collect_squares(data, expected):
-    lines = get_lines_from_data(data)
+def test_collect_squares(data: str, expected: list[int]):
+    lines: list[str] = get_lines_from_data(data)
     assert collect_squares(lines[0], 0, lines) == expected[0]
     assert collect_squares(lines[1], 1, lines) == expected[1]
     assert collect_squares(lines[2], 2, lines) == expected[2]
@@ -52,6 +66,7 @@ def test_collect_squares(data, expected):
     if len(lines) > 4:
         assert collect_squares(lines[4], 4, lines) == expected[4]
 
-
-def test_find_squares():
-    assert False
+@pytest.mark.parametrize("data, expected", [[DATA, 1], [DATA2, 1], [DATA3, 2], [DATA4, 5], [DATA5, 2]])
+def test_find_squares(data: str, expected: int):
+    lines: list[str] = get_lines_from_data(data)
+    assert count_squares_in_grid(lines) == expected
