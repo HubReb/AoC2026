@@ -41,16 +41,11 @@ def verify_number_of_instructions(data: str, k: int) -> bool:
     return True
 
 
-def read_input_from_file(file: Path) -> list[str]:
+def read_input_from_file(file: Path) -> str:
     """Read text input from file"""
-    return [text.strip() for text in file.read_text().split("\n") if text]
+    return "".join([text.strip() for text in file.read_text().split("\n") if text])
 
 
-print(
-    sum(
-        [
-            calculate_number_of_minimum_required_instructions(barcode)
-            for barcode in read_input_from_file(Path("input.txt"))
-        ]
-    )
-)
+if __name__ == "__main__":
+    barcode = read_input_from_file(Path(__file__).with_name("input.txt"))
+    print(calculate_number_of_minimum_required_instructions(barcode))
