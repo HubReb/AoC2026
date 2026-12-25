@@ -1,1 +1,1 @@
-non polished project to stop my python to drift even more into "C in Python" and restore idiomatic python
+Unpolished project to stop my Python from drifting even further into "C in Python" and to get back to idiomatic code.
