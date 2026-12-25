@@ -43,7 +43,7 @@ def verify_number_of_instructions(data: str, k: int) -> bool:
 
 def read_input_from_file(file: Path) -> str:
     """Read text input from file"""
-    return "".join([text.strip() for text in file.read_text().split("\n") if text])
+    return "".join(file.read_text().split())
 
 
 if __name__ == "__main__":
