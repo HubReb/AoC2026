@@ -35,7 +35,7 @@ def get_puzzle_input(filename: str) -> str:
 
 def determine_maximum_travel_distance(pattern: str, program: str) -> int:
     """Determine the maximum travel distance"""
-    if program is None or program == "" or not pattern or pattern == "":
+    if program == "" or not pattern or pattern == "":
         return 0
     program_pool = {}
     distance = 0
@@ -49,17 +49,17 @@ def determine_maximum_travel_distance(pattern: str, program: str) -> int:
             continue
         possible_distances = [
             (c, next_distance)
-            for l, c, next_distance in distances
-            if l == current_color
+            for left, c, next_distance in distances
+            if left == current_color
         ]
         prev_color = current_color
         next_element = max(possible_distances, key=lambda x: x[1])
         current_color = next_element[0]
         next_distance = next_element[1]
         distances = [
-            (l, c, next_distance)
-            for l, c, next_distance in distances
-            if c != current_color and l != prev_color
+            (left, c, next_distance)
+            for left, c, next_distance in distances
+            if c != current_color and left != prev_color
         ]
         distance += next_distance
         program_pool[current_color] -= 1
@@ -78,24 +78,23 @@ def create_letter_pool(program: str, program_pool: dict[Any, Any]):
 def create_distances(current_color: str, pattern: str, program: str) -> list[Any]:
     """Create the distances array"""
     distances = []
-    for l in pattern:
-        for r in pattern:
-            if is_invalid_combination(current_color, l, program, r):
+    for left in pattern:
+        for right in pattern:
+            if is_invalid_combination(current_color, left, program, right):
                 continue
-            if pattern.index(r) - pattern.index(l) < 0:
-                part = len(pattern) - pattern.index(l) + pattern.index(r)
+            if pattern.index(right) - pattern.index(left) < 0:
+                part = len(pattern) - pattern.index(left) + pattern.index(right)
             else:
-                part = pattern.index(r) - pattern.index(l)
-            distances.append((l, r, part))
+                part = pattern.index(right) - pattern.index(left)
+            distances.append((left, right, part))
     return distances
 
 
-def is_invalid_combination(current_color: str, l: str, program: str, r: str) -> bool:
+def is_invalid_combination(current_color: str, left: str, program: str, r: str) -> bool:
     """Check if the combination is valid"""
     return (
-        l == r
-        or r == current_color
-        or (l not in program and l != current_color)
+        r in (left, current_color)
+        or (left not in program and left != current_color)
         or r not in program
     )
 

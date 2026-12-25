@@ -1,4 +1,5 @@
 """Solution for day one"""
+
 from pathlib import Path
 
 
