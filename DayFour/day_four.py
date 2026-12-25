@@ -1,4 +1,5 @@
 """Solution for day 4"""
+
 import itertools
 from pathlib import Path
 
