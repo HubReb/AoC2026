@@ -99,13 +99,13 @@ def is_invalid_combination(current_color: str, left: str, program: str, r: str) 
     )
 
 
-assert determine_travel_distance(waypoint_pattern, "obbvb") == 16
-assert determine_travel_distance(waypoint_pattern, "vbgyor") == 30
-assert determine_travel_distance(waypoint_pattern, "vvvvvv") == 35
+assert(determine_travel_distance(waypoint_pattern, "obbvb") == 16)
+assert(determine_travel_distance(waypoint_pattern, "vbgyor") == 30)
+assert(determine_travel_distance(waypoint_pattern, "vvvvvv") == 35)
 print(determine_travel_distance(waypoint_pattern, get_puzzle_input("input.txt")))
 print(determine_maximum_travel_distance("roygbv", "vrvbvg"))
 print(determine_maximum_travel_distance("roygbv", "groovyyoyo"))
-assert determine_maximum_travel_distance("roygbv", "vrvbvg") == 33
-assert determine_maximum_travel_distance("roygbv", "groovyyoyo") == 55
-assert determine_maximum_travel_distance("roygbv", "roygbvroygbvroygbv") == 103
+assert(determine_maximum_travel_distance("roygbv", "vrvbvg") == 33)
+assert(determine_maximum_travel_distance("roygbv", "groovyyoyo") == 55)
+assert(determine_maximum_travel_distance("roygbv", "roygbvroygbvroygbv") == 103)
 print(determine_maximum_travel_distance("roygbv", get_puzzle_input("input.txt")))
