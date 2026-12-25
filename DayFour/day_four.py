@@ -1,5 +1,5 @@
 """Solution for day 4"""
-
+import itertools
 from pathlib import Path
 
 
@@ -12,10 +12,7 @@ def calculate_number_of_minimum_required_instructions(data: str) -> int:
     Returns:
         number of minimum required instructions
     """
-    k = 1
-    while not verify_number_of_instructions(data, k):
-        k += 1
-    return k
+    return next(k for k in itertools.count(1) if verify_number_of_instructions(data, k))
 
 
 def verify_number_of_instructions(data: str, k: int) -> bool:
