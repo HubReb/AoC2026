@@ -8,7 +8,7 @@ def calculate_number_of_minimum_required_instructions(data: str) -> int:
     Calculate number of minimum required instructions
 
     Args:
-        data (): instruction string to be produced
+        data: instruction string to be produced
     Returns:
         number of minimum required instructions
     """
@@ -19,8 +19,8 @@ def verify_number_of_instructions(data: str, k: int) -> bool:
     """
         Verify the number of instruction passes the barcode creation
     Args:
-        data ():  string to be passes
-        k (): number of instructions
+        data:  string to be passes
+        k: number of instructions
 
     Returns:
         true if passed, else False
