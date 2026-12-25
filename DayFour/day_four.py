@@ -32,11 +32,7 @@ def verify_number_of_instructions(data: str, k: int) -> bool:
     for index, instruction in enumerate(data):
         if instruction == "?":
             continue
-        step = index % k
-        if step not in instruction_at_index:
-            instruction_at_index[step] = instruction
-            continue
-        if instruction != instruction_at_index[step]:
+        if instruction_at_index.setdefault(index % k, instruction) != instruction:
             return False
     return True
 
