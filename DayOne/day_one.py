@@ -65,8 +65,8 @@ assert get_three_most_often_or_least_often_seen_ids(
     ],
     least=True,
 ) == [55, 45, 78]
-assert(get_product_of_list([57, 43, 76]) == 186276)
-assert(get_product_of_list([55, 45, 78]) == 193050)
+assert get_product_of_list([57, 43, 76]) == 186276
+assert get_product_of_list([55, 45, 78]) == 193050
 
 
 def get_puzzle_input(filename: str) -> list[int]:
