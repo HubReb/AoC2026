@@ -5,3 +5,30 @@ requires-python = ">=3.14"
 dependencies = [
     "pytest>=9.2.0",
 ]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.8",
+]
+[tool.ruff.lint]
+select = [
+    "E", "F", "W", # pycodestyle, Pyflakes
+    "I",    # Importreihenfolge
+    "N",    # PEP-8-Namen
+    "UP",   # veraltete Syntax
+    "B",    # typische Fehlerquellen
+    "SIM",  # vereinfachbare Konstrukte
+    "C4",   # Comprehensions
+    "RET",  # return-Logik
+    "PTH",  # pathlib statt os.path
+    "PERF", # unnötige Listen und Schleifen
+    "FURB", # modernere stdlib-Idiome
+    "PLR",  # Pylint Refactor
+    "PT",   # pytest-Stil
+    "RUF",  # Ruff-eigene Regeln
+]
+ignore = [
+    "E501",    # Zeilenlänge übernimmt der Formatter
+    "PLR2004", # Magic Values, bei AoC nur Rauschen
+    "N999",    # Modulnamen wie DayThree
+]
