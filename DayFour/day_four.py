@@ -1,1 +1,1 @@
-""" Solution for day 4"""
+"""Solution for day 4"""
