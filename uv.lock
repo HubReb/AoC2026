@@ -7,13 +7,11 @@ name = "aoc2026"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
-    { name = "pathlib" },
     { name = "pytest" },
 ]
 
 [package.metadata]
 requires-dist = [
-    { name = "pathlib", specifier = ">=1.0.1" },
     { name = "pytest", specifier = ">=9.2.0" },
 ]
 
