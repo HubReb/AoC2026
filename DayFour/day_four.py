@@ -1,5 +1,7 @@
 """Solution for day 4"""
 
+from pathlib import Path
+
 
 def calculate_number_of_minimum_required_instructions(data: str) -> int:
     """
@@ -7,6 +9,8 @@ def calculate_number_of_minimum_required_instructions(data: str) -> int:
 
     Args:
         data (): instruction string to be produced
+    Returns:
+        number of minimum required instructions
     """
     k = 1
     while not verify_number_of_instructions(data, k):
@@ -24,7 +28,7 @@ def verify_number_of_instructions(data: str, k: int) -> bool:
     Returns:
         true if passed, else False
     """
-    instruction_at_index: dict[int, str]  = {}
+    instruction_at_index: dict[int, str] = {}
     for index, instruction in enumerate(data):
         if instruction == "?":
             continue
@@ -35,3 +39,18 @@ def verify_number_of_instructions(data: str, k: int) -> bool:
         if instruction != instruction_at_index[step]:
             return False
     return True
+
+
+def read_input_from_file(file: Path) -> list[str]:
+    """Read text input from file"""
+    return [text.strip() for text in file.read_text().split("\n") if text]
+
+
+print(
+    sum(
+        [
+            calculate_number_of_minimum_required_instructions(barcode)
+            for barcode in read_input_from_file(Path("input.txt"))
+        ]
+    )
+)
